@@ -110,7 +110,6 @@ export default class ScanBarcodeController {
   }
 
   private trackEvent(eventName: string, res: Response): void {
-    const properties = { username: res.locals.user.username, prison: res.locals.user.activeCaseLoadId }
-    this.telemetryClient.trackEvent(eventName, res.locals.user, properties)
+    this.telemetryClient.trackEvent(eventName, res.locals.user)
   }
 }

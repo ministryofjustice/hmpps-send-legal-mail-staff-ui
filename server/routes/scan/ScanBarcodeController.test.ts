@@ -168,17 +168,10 @@ describe('ScanBarcodeController', () => {
 
       expect(req.session.barcodeEntryForm.errorCode.code).toEqual('CANNOT_ENTER_BARCODE')
       expect(res.redirect).toHaveBeenCalledWith('/scan-barcode/result')
-      expect(telemetryClient.trackEvent).toHaveBeenCalledWith(
-        'cannotEnterBarcode',
-        {
-          activeCaseLoadId: 'some-caseload',
-          username: 'some-user',
-        },
-        {
-          username: 'some-user',
-          prison: 'some-caseload',
-        },
-      )
+      expect(telemetryClient.trackEvent).toHaveBeenCalledWith('cannotEnterBarcode', {
+        activeCaseLoadId: 'some-caseload',
+        username: 'some-user',
+      })
     })
   })
 
@@ -198,17 +191,10 @@ describe('ScanBarcodeController', () => {
       )
       expect(req.session.barcodeEntryForm.errorCode.code).toEqual('FURTHER_CHECKS_NEEDED')
       expect(res.redirect).toHaveBeenCalledWith('/scan-barcode/result')
-      expect(telemetryClient.trackEvent).toHaveBeenCalledWith(
-        'furtherChecksNeeded',
-        {
-          activeCaseLoadId: 'some-caseload',
-          username: 'some-user',
-        },
-        {
-          username: 'some-user',
-          prison: 'some-caseload',
-        },
-      )
+      expect(telemetryClient.trackEvent).toHaveBeenCalledWith('furtherChecksNeeded', {
+        activeCaseLoadId: 'some-caseload',
+        username: 'some-user',
+      })
     })
   })
 
