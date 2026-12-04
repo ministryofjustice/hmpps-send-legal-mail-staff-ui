@@ -10,6 +10,8 @@ export default class TelemetryService {
           ...properties,
           username: user.username,
           activeCaseLoadId: user.activeCaseLoadId,
+          userId: user.userId,
+          userUuid: user.userUuid,
         }).filter(([, value]) => value !== null && value !== undefined),
       )
       telemetry.trackEvent(name, attributes)

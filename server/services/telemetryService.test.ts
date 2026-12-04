@@ -28,6 +28,8 @@ describe('telemetryService', () => {
       x: 0,
       username: 'username',
       activeCaseLoadId: 'BXI',
+      userId: 'user_id',
+      userUuid: '11111111-1111-1111-1111-111111111111',
     })
   })
 
