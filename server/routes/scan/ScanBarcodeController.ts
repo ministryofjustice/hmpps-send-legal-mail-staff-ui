@@ -4,7 +4,7 @@ import type { BarcodeEntryForm } from 'forms'
 import BarcodeEntryView from './BarcodeEntryView'
 import validate from './BarcodeEntryFormValidator'
 import ScanBarcodeService from '../../services/scan/ScanBarcodeService'
-import AppInsightsService from '../../services/AppInsightsService'
+import TelemetryService from '../../services/telemetryService'
 import VerifyBarcodeErrorResponseMapper from './VerifyBarcodeErrorResponseMapper'
 
 /**
@@ -18,7 +18,7 @@ export default class ScanBarcodeController {
   constructor(
     private readonly scanBarcodeService: ScanBarcodeService,
     private readonly verifyBarcodeErrorResponseMapper: VerifyBarcodeErrorResponseMapper,
-    private readonly appInsightsClient: AppInsightsService,
+    private readonly telemetryClient: TelemetryService,
   ) {}
 
   /* Methods relating to the use of a handheld scanner device */
@@ -110,7 +110,6 @@ export default class ScanBarcodeController {
   }
 
   private trackEvent(eventName: string, res: Response): void {
-    const properties = { username: res.locals.user.username, prison: res.locals.user.activeCaseLoadId }
-    this.appInsightsClient.trackEvent(eventName, properties)
+    this.telemetryClient.trackEvent(eventName, res.locals.user)
   }
 }

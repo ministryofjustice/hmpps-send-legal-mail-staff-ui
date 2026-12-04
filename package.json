@@ -34,10 +34,10 @@
     "npm": "^12"
   },
   "dependencies": {
+    "@ministryofjustice/hmpps-azure-telemetry": "2.0.0",
     "@ministryofjustice/hmpps-monitoring": "2.1.0",
     "accessible-autocomplete": "^3.0.2",
     "agentkeepalive": "^4.6.0",
-    "applicationinsights": "^2.9.8",
     "bunyan": "^1.8.15",
     "bunyan-format": "^0.2.1",
     "compression": "^1.8.2",
@@ -110,7 +110,7 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "@opentelemetry/core": "2.10.0",
+    "@opentelemetry/core": "3.1.1",
     "brace-expansion": "5.0.12",
     "cross-spawn": "7.1.2",
     "cypress-axe": {

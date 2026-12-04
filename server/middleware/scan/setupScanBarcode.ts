@@ -2,14 +2,14 @@ import express, { Router } from 'express'
 import authorisationMiddleware from '../authorisationMiddleware'
 import ScanBarcodeController from '../../routes/scan/ScanBarcodeController'
 import ScanBarcodeService from '../../services/scan/ScanBarcodeService'
-import AppInsightsService from '../../services/AppInsightsService'
+import TelemetryService from '../../services/telemetryService'
 import VerifyBarcodeErrorResponseMapper from '../../routes/scan/VerifyBarcodeErrorResponseMapper'
 import PrisonService from '../../services/prison/PrisonService'
 
 export default function setupScanBarcode(
   scanBarcodeService: ScanBarcodeService,
   prisonService: PrisonService,
-  appInsightsClient: AppInsightsService,
+  telemetryClient: TelemetryService,
 ): Router {
   const router = express.Router()
 
@@ -21,7 +21,7 @@ export default function setupScanBarcode(
   const scanBarcodeController = new ScanBarcodeController(
     scanBarcodeService,
     new VerifyBarcodeErrorResponseMapper(prisonService),
-    appInsightsClient,
+    telemetryClient,
   )
 
   router.use('/scan-barcode', authorisationMiddleware(['ROLE_SLM_SCAN_BARCODE']))

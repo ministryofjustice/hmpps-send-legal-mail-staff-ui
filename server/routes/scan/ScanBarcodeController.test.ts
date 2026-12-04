@@ -4,7 +4,7 @@ import ScanBarcodeController from './ScanBarcodeController'
 import barcodeEntryFormValidator from './BarcodeEntryFormValidator'
 import ScanBarcodeService from '../../services/scan/ScanBarcodeService'
 import VerifyBarcodeErrorResponseMapper from './VerifyBarcodeErrorResponseMapper'
-import AppInsightsService from '../../services/AppInsightsService'
+import TelemetryService from '../../services/telemetryService'
 
 const req = {
   session: {} as SessionData,
@@ -25,7 +25,7 @@ const scanBarcodeService = {
 const verifyBarcodeErrorResponseMapper = {
   mapErrorResponse: jest.fn(),
 }
-const appInsightsClient = {
+const telemetryClient = {
   trackEvent: jest.fn(),
 }
 jest.mock('./BarcodeEntryFormValidator')
@@ -35,7 +35,7 @@ describe('ScanBarcodeController', () => {
   const scanBarcodeController = new ScanBarcodeController(
     scanBarcodeService as unknown as ScanBarcodeService,
     verifyBarcodeErrorResponseMapper as unknown as VerifyBarcodeErrorResponseMapper,
-    appInsightsClient as unknown as AppInsightsService,
+    telemetryClient as unknown as TelemetryService,
   )
 
   afterEach(() => {
@@ -168,9 +168,9 @@ describe('ScanBarcodeController', () => {
 
       expect(req.session.barcodeEntryForm.errorCode.code).toEqual('CANNOT_ENTER_BARCODE')
       expect(res.redirect).toHaveBeenCalledWith('/scan-barcode/result')
-      expect(appInsightsClient.trackEvent).toHaveBeenCalledWith('cannotEnterBarcode', {
+      expect(telemetryClient.trackEvent).toHaveBeenCalledWith('cannotEnterBarcode', {
+        activeCaseLoadId: 'some-caseload',
         username: 'some-user',
-        prison: 'some-caseload',
       })
     })
   })
@@ -191,9 +191,9 @@ describe('ScanBarcodeController', () => {
       )
       expect(req.session.barcodeEntryForm.errorCode.code).toEqual('FURTHER_CHECKS_NEEDED')
       expect(res.redirect).toHaveBeenCalledWith('/scan-barcode/result')
-      expect(appInsightsClient.trackEvent).toHaveBeenCalledWith('furtherChecksNeeded', {
+      expect(telemetryClient.trackEvent).toHaveBeenCalledWith('furtherChecksNeeded', {
+        activeCaseLoadId: 'some-caseload',
         username: 'some-user',
-        prison: 'some-caseload',
       })
     })
   })
