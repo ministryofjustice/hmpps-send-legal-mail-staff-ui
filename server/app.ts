@@ -1,4 +1,5 @@
 import express from 'express'
+import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
 
 import createError from 'http-errors'
 
@@ -47,8 +48,16 @@ export default function createApp(services: Services): express.Application {
   app.use(authorisationMiddleware(['ROLE_SLM_SCAN_BARCODE', 'ROLE_SLM_ADMIN']))
   app.use(breadcrumbs())
   app.use(getDpsFrontendComponents())
-  app.use(setupScanBarcode(services.scanBarcodeService, services.prisonService, services.appInsightsService))
+  app.use(setupScanBarcode(services.scanBarcodeService, services.prisonService, services.telemetryService))
   app.use(setupSupportedPrisons(services.prisonService))
+  app.use(
+    telemetryMiddleware.addUserMetadataToTelemetry({
+      getAttributes: (_req, res: express.Response) => ({
+        username: res.locals.user?.username,
+        activeCaseLoadId: res.locals.user?.activeCaseLoadId,
+      }),
+    }),
+  )
   app.use(routes(services))
 
   app.use((req, res, next) => next(createError(404, 'Not found')))
