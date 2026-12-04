@@ -40,11 +40,14 @@ export default function createApp(services: Services): express.Application {
   app.use(setUpWebRequestParsing())
   app.use(setUpStaticResources())
   nunjucksSetup(app, services.applicationInfo)
-  app.use(maintenancePageRoute())
   app.use(setupSmokeTest(services.smokeTestStore))
   app.use(setUpAuthentication())
+  app.use(authorisationMiddleware(['ROLE_SLM_SCAN_BARCODE', 'ROLE_SLM_ADMIN']))
   app.use(setUpCsrf())
+  app.use(getDpsFrontendComponents())
   app.use(setUpCurrentUser(services))
+  app.use(maintenancePageRoute())
+  app.use(breadcrumbs())
   app.use(
     telemetryMiddleware.addUserMetadataToTelemetry({
       getAttributes: (_req, res: express.Response) => ({
@@ -53,9 +56,6 @@ export default function createApp(services: Services): express.Application {
       }),
     }),
   )
-  app.use(authorisationMiddleware(['ROLE_SLM_SCAN_BARCODE', 'ROLE_SLM_ADMIN']))
-  app.use(breadcrumbs())
-  app.use(getDpsFrontendComponents())
   app.use(setupScanBarcode(services.scanBarcodeService, services.prisonService, services.telemetryService))
   app.use(setupSupportedPrisons(services.prisonService))
   app.use(routes(services))
