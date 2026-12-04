@@ -31,7 +31,7 @@ export default function populateCurrentUser(): RequestHandler {
           userUuid,
           name,
           displayName: convertToTitleCase(name || ''),
-          userRoles: roles, // .map(role => role.substring(role.indexOf('_') + 1)),
+          userRoles: roles,
         }
       }
       return next()
