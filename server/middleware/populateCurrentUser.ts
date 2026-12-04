@@ -26,8 +26,8 @@ export default function populateCurrentUser(userService: UserService): RequestHa
           }
 
           res.locals.user = {
-            ...res.locals.user,
             ...user,
+            ...res.locals.user,
             userId,
             userUuid,
             name,
