@@ -1,4 +1,6 @@
+import { jwtDecode } from 'jwt-decode'
 import { RequestHandler } from 'express'
+import { UUID } from 'crypto'
 import logger from '../../logger'
 import UserService from '../services/userService'
 import config from '../config'
@@ -13,7 +15,22 @@ export default function populateCurrentUser(userService: UserService): RequestHa
       if (res.locals.user) {
         const user = res.locals.user && (await userService.getUser(res.locals.user.token))
         if (user) {
-          res.locals.user = { ...user, ...res.locals.user }
+          const {
+            name,
+            user_id: userId,
+            user_uuid: userUuid,
+          } = jwtDecode(res.locals.user.token) as {
+            name?: string
+            user_id?: string
+            user_uuid?: UUID
+          }
+
+          res.locals.user = {
+            ...res.locals.user,
+            userId,
+            userUuid,
+            name,
+          }
         } else {
           logger.info('No user available')
         }
