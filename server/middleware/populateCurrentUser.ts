@@ -4,8 +4,9 @@ import { UUID } from 'crypto'
 import logger from '../../logger'
 import config from '../config'
 import { convertToTitleCase } from '../utils/utils'
+import UserService from '../services/userService'
 
-export default function populateCurrentUser(): RequestHandler {
+export default function populateCurrentUser(userService: UserService): RequestHandler {
   return async (req, res, next) => {
     try {
       if (config.smoketest.msjSecret && req.session?.msjSmokeTestUser) {
@@ -13,6 +14,8 @@ export default function populateCurrentUser(): RequestHandler {
       }
 
       if (res.locals.user) {
+        const user = res.locals.user && (await userService.getUser(res.locals.user.token))
+
         const {
           name,
           user_id: userId,
@@ -31,6 +34,7 @@ export default function populateCurrentUser(): RequestHandler {
           userUuid,
           name,
           displayName: convertToTitleCase(name || ''),
+          activeCaseLoadId: user.activeCaseLoadId,
           userRoles: roles,
         }
       }
