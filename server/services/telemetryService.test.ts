@@ -13,7 +13,7 @@ describe('telemetryService', () => {
     userId: 'user_id',
     userUuid: '11111111-1111-1111-1111-111111111111',
     token: 'token',
-    username: 'username',
+    username: '',
     displayName: 'User',
     authSource: 'nomis',
     staffId: 4567,
@@ -26,7 +26,7 @@ describe('telemetryService', () => {
     expect(trackEvent).toHaveBeenCalledWith('FOO', {
       foo: 'bar',
       x: 0,
-      username: 'username',
+      username: '',
       activeCaseLoadId: 'BXI',
       userId: 'user_id',
       userUuid: '11111111-1111-1111-1111-111111111111',

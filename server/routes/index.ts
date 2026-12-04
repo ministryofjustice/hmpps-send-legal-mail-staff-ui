@@ -14,7 +14,7 @@ export default function routes(service: Services): Router {
 
     res.render('pages/index', {
       tiles: landingPageTiles.filter(tile =>
-        tile.roles.some(requiredRole => res.locals.user?.roles.includes(requiredRole)),
+        tile.roles.some(requiredRole => res.locals.user?.userRoles.includes(requiredRole)),
       ),
     })
   })

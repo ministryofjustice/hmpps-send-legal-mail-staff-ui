@@ -8,7 +8,7 @@ export default class TelemetryService {
       const attributes = Object.fromEntries(
         Object.entries({
           ...properties,
-          username: user.username,
+          username: '',
           activeCaseLoadId: user.activeCaseLoadId,
           userId: user.userId,
           userUuid: user.userUuid,

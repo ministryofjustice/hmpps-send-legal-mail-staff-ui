@@ -31,7 +31,7 @@ const authenticationMiddleware: AuthenticationMiddleware = (verifyToken, smokeTe
         displayName: 'Smoke Test MSJ',
         activeCaseLoadId: 'SKI',
       }
-      res.locals.user.roles = ['ROLE_SLM_SCAN_BARCODE', 'ROLE_SLM_ADMIN']
+      res.locals.user.userRoles = ['ROLE_SLM_SCAN_BARCODE', 'ROLE_SLM_ADMIN']
     }
 
     async function checkForSmokeTestRequest() {
