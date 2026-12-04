@@ -87,6 +87,7 @@ export function appWithAllRoutes({
 
 const createToken = () => {
   const payload = {
+    name: 'john smith',
     user_name: 'user1',
     scope: ['read'],
     auth_source: 'nomis',

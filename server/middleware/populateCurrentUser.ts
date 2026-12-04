@@ -37,6 +37,11 @@ export default function populateCurrentUser(userService: UserService): RequestHa
           activeCaseLoadId: user.activeCaseLoadId,
           userRoles: roles,
         }
+
+        if (res.locals.user.authSource === 'nomis') {
+          const parsedStaffId = userId !== undefined ? parseInt(userId, 10) : NaN
+          res.locals.user.staffId = Number.isFinite(parsedStaffId) ? parsedStaffId : undefined
+        }
       }
       return next()
     } catch (error) {
